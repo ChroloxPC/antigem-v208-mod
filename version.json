@@ -1,0 +1,12 @@
+{
+  "version_code": 162,
+  "version_name": "2.0.8",
+  "min_supported_version_code": 2,
+  "changelog": [
+    "Custom v2.0.8 build (version_code 162): app update checks, launch dialogs, and background update notifications are permanently frozen.",
+    "OpenCode models inside Antigravity chats: pick any enabled OpenCode model directly from Antigravity's model picker to run full-access turns in the same project directory.",
+    "Bidirectional session continuity: switch freely between Antigravity models and OpenCode models in the same thread with automatic context handoff in both directions.",
+    "Bridge now keeps /api/opencode enabled whenever Antigravity is enabled so OpenCode models remain accessible."
+  ],
+  "is_critical": false
+}
