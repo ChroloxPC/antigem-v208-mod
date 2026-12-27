@@ -724,19 +724,21 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             agyBackend.forkConversation(id)
         }
     }
-    fun selectModel(modelId: String) = when {
-        isClaudeActive -> claudeBackend.selectModel(modelId)
-        isOpenCodeActive -> openCodeBackend.selectModel(modelId)
-        isCodexActive -> codexBackend.selectModel(modelId)
-        isLocalActive -> localBackend.selectModel(modelId)
-        isDshActive -> dshBackend.selectModel(modelId)
-        else -> {
-            val convId = store.currentConversation.value?.id
-            if (ai.antigem.data.agent.agy.AgyOpenCodeBridge.isOpenCodeModel(modelId)) {
-                if (!convId.isNullOrBlank()) agyOpenCodeBridge.selectModel(convId, modelId)
-            } else {
-                agyOpenCodeBridge.clearModel(convId)
-                agyBackend.selectModel(modelId)
+    fun selectModel(modelId: String) {
+        when {
+            isClaudeActive -> claudeBackend.selectModel(modelId)
+            isOpenCodeActive -> openCodeBackend.selectModel(modelId)
+            isCodexActive -> codexBackend.selectModel(modelId)
+            isLocalActive -> localBackend.selectModel(modelId)
+            isDshActive -> dshBackend.selectModel(modelId)
+            else -> {
+                val convId = store.currentConversation.value?.id
+                if (ai.antigem.data.agent.agy.AgyOpenCodeBridge.isOpenCodeModel(modelId)) {
+                    if (!convId.isNullOrBlank()) agyOpenCodeBridge.selectModel(convId, modelId)
+                } else {
+                    agyOpenCodeBridge.clearModel(convId)
+                    agyBackend.selectModel(modelId)
+                }
             }
         }
     }
